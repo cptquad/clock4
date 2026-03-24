@@ -1060,7 +1060,8 @@ void parseConfigString(char *key, char *value) {
 
   if (strcasecmp(key, "text") == 0) {
 
-    strcpy(textDisplay, value);
+    strncpy(textDisplay, value, sizeof(textDisplay) - 1);
+    textDisplay[sizeof(textDisplay) - 1] = '\0';
 
   } else if (strcasecmp(key, "MATRIX_FREQUENCY") == 0) {
 
@@ -1070,7 +1071,8 @@ void parseConfigString(char *key, char *value) {
 
     if (!value[0] || delayedLoadRules) return;
 
-    strcpy(preloadRulesString, value);
+    strncpy(preloadRulesString, value, sizeof(preloadRulesString) - 1);
+    preloadRulesString[sizeof(preloadRulesString) - 1] = '\0';
     delayedLoadRules=1;
     ZDAbort();
 
@@ -1774,7 +1776,8 @@ uint8_t loadRulesSingle(char * str){
   uint8_t err = loadRules( str, zo );
   if (!err) {
     zo--;*zo='/';
-    strcpy( loadedRulesString, str );
+    strncpy(loadedRulesString, str, sizeof(loadedRulesString) - 1);
+    loadedRulesString[sizeof(loadedRulesString) - 1] = '\0';
   }
   return err;
 }

@@ -1,0 +1,14 @@
+# STM32CubeIDE build output
+*/Debug/
+*/Release/
+*.launch
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# macOS metadata
+.DS_Store
+
+# Generated QSPI output files (large binary blobs, generated locally)
+qspi/output/
